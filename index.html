@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#c9edff" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><text y=%22.9em%22 font-size=%2256%22>✳</text></svg>" />
+  <title>Moonlight Ranch — Farm by day. Defend by night.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game-shell" aria-label="Moonlight Ranch game">
+    <canvas id="world" aria-label="3D ranch game world"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Moonlight Ranch home"><span class="brand-mark">✳</span><span>MOONLIGHT<br><b>RANCH</b></span></a>
+      <div class="status-pill"><span class="sun-icon" id="phase-icon">☀</span><div><small id="phase-label">DAYTIME</small><strong id="day-label">DAY 01</strong></div><div class="phase-track"><i id="phase-progress"></i></div><strong class="phase-time" id="clock-label">08:00</strong></div>
+      <div class="wallet"><span class="coin">✦</span><span id="money-label">$120</span><small>COINS</small></div>
+    </header>
+    <div class="left-stack">
+      <section class="herd-card"><div class="herd-icon">🐄</div><div><small>YOUR HERD</small><strong><span id="cow-count">3</span> <em>cows</em></strong></div><div class="herd-heart">♥</div></section>
+      <section class="weather-card"><span id="weather-icon">🌤</span><div><small>RANCH FORECAST</small><strong id="weather-label">Clear skies</strong></div></section>
+    </div>
+    <div class="right-stack">
+      <div class="objective-card"><span class="objective-star">✦</span><div><small id="objective-eyebrow">TODAY'S PLAN</small><strong id="objective-title">Tend your little farm</strong><p id="objective-copy">Grow crops, gather milk & get ready for dusk.</p></div></div>
+      <button class="map-toggle" id="map-toggle" aria-label="Toggle ranch map">⌖ <span>RANCH MAP</span></button>
+      <div class="minimap" id="minimap"><canvas id="map-canvas" width="180" height="132"></canvas><span>N</span></div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="interact-prompt" id="interact-prompt"><kbd>E</kbd><span id="prompt-label">Interact</span></div>
+    <section class="night-banner" id="night-banner"><span>☾</span><div><small>THE MOON IS UP</small><strong>Protect the herd!</strong></div><b id="wave-label">WAVE 1</b></section>
+    <div class="bottom-ui">
+      <div class="tool-panel"><div class="tool-heading"><span>YOUR TOOLBELT</span><span class="tool-hint">SCROLL TO SWAP</span></div><div class="slots">
+        <button class="slot active" data-tool="hoe"><kbd>1</kbd><span class="slot-icon">⛏</span><span class="slot-name">HOE</span></button>
+        <button class="slot" data-tool="seeds"><kbd>2</kbd><span class="slot-icon">🌱</span><span class="slot-name">SEEDS</span><i class="slot-count" id="seed-count">×5</i></button>
+        <button class="slot" data-tool="harvest"><kbd>3</kbd><span class="slot-icon">🌾</span><span class="slot-name">HARVEST</span></button>
+        <button class="slot weapon-slot" data-tool="blaster"><kbd>4</kbd><span class="slot-icon">✧</span><span class="slot-name">BLASTER</span><i class="slot-lock" id="weapon-label">$80</i></button>
+      </div></div>
+      <div class="controls-card"><div class="control-row"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVE</span></div><div class="control-row"><kbd>E</kbd><span>INTERACT</span></div><div class="control-row"><kbd>SHIFT</kbd><span>SPRINT / DRIVE</span></div></div>
+      <div class="context-tip" id="context-tip"><span class="tip-spark">✦</span><span>Walk up to a plot and press <b>E</b> to get started.</span></div>
+    </div>
+    <div class="mobile-controls" aria-label="Touch controls"><div class="dpad"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div></div><button class="mobile-action" id="mobile-action">E<br><small>ACTION</small></button><button class="mobile-fire" id="mobile-fire">✧<small>FIRE</small></button></div>
+    <div class="world-labels" aria-hidden="true"></div>
+    <div class="modal-backdrop" id="shop-modal" hidden><section class="shop-dialog"><button class="close-modal" id="close-shop" aria-label="Close shop">×</button><div class="dialog-kicker">THE LITTLE RED BARN</div><h2>Ranch supply</h2><p>Good gear makes good neighbors. Spend wisely, rancher.</p><div class="shop-items">
+      <button class="shop-item" data-buy="seeds"><span class="shop-emoji">🌱</span><span><b>Seed satchel</b><small>5 fresh seeds</small></span><strong>$20</strong></button>
+      <button class="shop-item" data-buy="cow"><span class="shop-emoji">🐄</span><span><b>Happy cow</b><small>+1 to your herd</small></span><strong>$70</strong></button>
+      <button class="shop-item" data-buy="tractor"><span class="shop-emoji">🚜</span><span><b>Little tractor</b><small>Hop in & work faster</small></span><strong>$140</strong></button>
+      <button class="shop-item" data-buy="blaster"><span class="shop-emoji">🔫</span><span><b>Star popper</b><small>Night defense blaster</small></span><strong>$80</strong></button>
+      <button class="shop-item" data-buy="plow"><span class="shop-emoji">⚙️</span><span><b>Wide plow</b><small>Extra tractor working speed</small></span><strong>$90</strong></button>
+    </div><div class="shop-footer"><span>Market buys & sells are always open</span><button id="sell-crops">SELL HARVEST <b id="sell-value">$0</b></button></div></section></div>
+    <div class="start-overlay" id="start-overlay"><div class="start-card"><div class="start-logo">✳</div><span class="eyebrow">A COZY LITTLE SURVIVAL GAME</span><h1>Moonlight<br><em>Ranch</em></h1><p>Build your farm under the sun.<br>Keep your cows safe after dark.</p><button id="start-button">START RANCHING <span>→</span></button><small>WASD to roam · E to interact · 1–4 tools</small></div><div class="start-note">A quiet little patch of the frontier. Until sundown.</div></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
